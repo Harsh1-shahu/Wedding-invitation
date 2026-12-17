@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 175">
+  <rect width="350" height="175" fill="#f2e9e4"/>
+  <path d="M-10 40Q100 50 130 5T355 28M20 190Q70 120 150 115T350 60M75-10Q110 65 95 195M255-10Q220 90 275 180" stroke="#fffdf5" stroke-width="18" fill="none"/>
+  <path d="M25 124Q65 74 125 110T222 95Q251 75 291 53" stroke="#8e214b" stroke-width="2.7" stroke-dasharray="6 6" stroke-linecap="round" fill="none"/>
+  <circle cx="25" cy="124" r="6" fill="#bd9161" stroke="white" stroke-width="2"/>
+  <path d="M291 22C270 22 270 43 291 64C312 43 312 22 291 22Z" fill="#8e214b"/>
+  <circle cx="291" cy="36" r="5" fill="#fff"/>
+  <text x="18" y="150" font-family="Noto Sans Devanagari, Mangal, sans-serif" font-size="10" fill="#805c65">आपला प्रवास</text>
+  <text x="195" y="21" font-family="Noto Sans Devanagari, Mangal, sans-serif" font-size="10" fill="#805c65">विवाह स्थळ</text>
+</svg>

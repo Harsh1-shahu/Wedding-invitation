@@ -1,0 +1,1012 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* Tailwind theme: change the main wedding colors here. */
+@theme {
+  --color-wine: #82183e;
+  --color-gold: #b88a50;
+  --color-muted: #86616a;
+  --color-cream: #fff4ed;
+  --font-sans: 'Montserrat', Arial, sans-serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-wine;
+    min-width: 280px;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #b88a50;
+    outline-offset: 4px;
+  }
+}
+
+/* Shared Tailwind classes, used by more than one component. */
+@layer components {
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-muted;
+  }
+
+  .outline-button,
+  .primary-button {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center rounded-full border border-wine/45 px-4 py-2 text-[10px] font-semibold uppercase tracking-wide transition-colors;
+  }
+
+  .outline-button {
+    @apply hover:bg-wine/10;
+  }
+
+  .primary-button {
+    @apply bg-wine text-cream hover:bg-wine/90;
+  }
+
+  .carousel-arrow {
+    @apply grid size-8 cursor-pointer place-items-center rounded-full border border-wine/25 bg-cream font-heading text-2xl leading-none disabled:cursor-default disabled:opacity-30;
+  }
+}
+
+/* Custom CSS is only used for decorative effects and animations. */
+.invitation-background {
+  background: radial-gradient(ellipse at 25% 10%, #fff8f0, transparent 42%),
+    linear-gradient(120deg, #faecec, #f8e2e6 60%, #fceee9);
+}
+
+.royal-background,
+.cover-front {
+  background: radial-gradient(ellipse at 43% 30%, #c02050, #8b1039 50%, #500a27);
+}
+
+/* 3D book: the cover rotates around the spine, not around its center. */
+.book-scene {
+  --book-width: clamp(150px, min(60vw, 36svh), 280px);
+  --book-height: calc(var(--book-width) * 4 / 3);
+  background: radial-gradient(ellipse, #fce9eb, #f3ced8);
+}
+
+.book-stage {
+  position: relative;
+  z-index: 11;
+  width: var(--book-width);
+  height: var(--book-height);
+  perspective: 1200px;
+}
+
+.book {
+  transform-style: preserve-3d;
+  transform: rotate(-2deg) rotateY(-8deg) rotateX(5deg);
+  transition: transform 0.45s ease;
+}
+
+.book-back {
+  background: #680c2c;
+  transform: translate(8px, 7px) translateZ(-13px);
+  box-shadow: 12px 23px 25px #67253e50;
+}
+
+.book-pages {
+  background: repeating-linear-gradient(0deg, #cbb18d 0 1px, #f8e8cf 1px 3px);
+  transform: translate(5px, 4px) translateZ(-7px);
+  border: 1px solid #ae856b;
+}
+
+.book-first-page {
+  background: linear-gradient(90deg, #e9cbd0, #fff3f2 9%, #fce8eb 94%, #f5dce0);
+  box-shadow: inset 5px 0 10px #b0868e30;
+}
+
+.book-cover {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: translateZ(3px);
+  transition: transform 1.15s cubic-bezier(.45, .05, .2, 1);
+}
+
+.cover-front,
+.cover-inside {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cover-front {
+  border: 1px solid #64112d;
+  box-shadow: inset 7px 0 12px #3d062980, inset -3px 0 #b9586c;
+}
+
+.cover-inside {
+  background: linear-gradient(90deg, #f5d7db, #fff2f1 85%, #e1b7c1);
+  border: 1px solid #d7b2a5;
+  box-shadow: inset -6px 0 12px #b888932c;
+  transform: rotateY(180deg);
+}
+
+.cover-ganesh {
+  filter: brightness(1.55) saturate(.7);
+}
+
+.book:not(:disabled):hover .book-cover {
+  transform: translateZ(3px) rotateY(-10deg);
+}
+
+.is-opening .book {
+  transform: rotate(0deg) rotateY(0deg) rotateX(0deg);
+}
+
+.is-opening .book-cover {
+  transform: translateZ(3px) rotateY(-172deg);
+}
+
+.book-caption {
+  transition: opacity 0.3s ease;
+}
+
+.is-opening .book-caption {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* After the cover turns, the inside page grows to fill the viewport. */
+.blessing-page {
+  background: #fce8eb;
+  animation: expand-page 1.25s 0.95s ease-in-out both;
+}
+
+.blessing-ganesh {
+  animation: grow-ganesh 1.25s 0.95s ease-in-out both;
+}
+
+@keyframes expand-page {
+  0% {
+    opacity: 0;
+    clip-path: inset(calc((100% - var(--book-height)) / 2) calc((100% - var(--book-width)) / 2) round 3px);
+  }
+  12% {
+    opacity: 1;
+    clip-path: inset(calc((100% - var(--book-height)) / 2) calc((100% - var(--book-width)) / 2) round 3px);
+  }
+  72%, 100% {
+    opacity: 1;
+    clip-path: inset(0 round 0);
+  }
+}
+
+@keyframes grow-ganesh {
+  from { transform: scale(1); }
+  to { transform: scale(1.35); }
+}
+
+/* The hero text is revealed in the same order as the reference video. */
+.hero-reveal {
+  animation: hero-text-in 0.65s ease both;
+}
+
+.name-reveal {
+  animation: name-in 0.75s ease both;
+}
+
+.reveal-blessing { animation-delay: 0.1s; }
+.reveal-eyebrow { animation-delay: 0.4s; }
+.reveal-groom { animation-delay: 0.75s; }
+.reveal-groom-family { animation-delay: 1.3s; }
+.reveal-ampersand { animation-delay: 1.65s; }
+.reveal-bride { animation-delay: 1.95s; }
+.reveal-bride-family { animation-delay: 2.5s; }
+.reveal-message { animation-delay: 2.85s; }
+.reveal-scroll { animation-delay: 3.2s; }
+
+@keyframes hero-text-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes name-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+@media (max-height: 540px) {
+  .book-scene { min-height: 540px; }
+}
+
+.hero-veil {
+  background: linear-gradient(#faeded62, #fae9e8e8 20%, #fae9e8e8 58%, #f9e8e88a 85%, #faeceba8);
+}
+
+.scroll-rod {
+  height: 11px;
+  margin-inline: -9px;
+  border-radius: 12px;
+  background: linear-gradient(#fff0ba, #d7a14e 52%, #a97537);
+  box-shadow: 0 3px 6px #946e4b40;
+}
+
+.scroll-paper {
+  background: linear-gradient(90deg, #f1d8d3, #fff4e7 9%, #fff1e7 90%, #f2d5d2);
+}
+
+.tassel {
+  background: repeating-linear-gradient(90deg, #8d2a4e 0 1px, #dbac68 1px 3px);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+}
+
+.music-button {
+  right: max(15px, calc((100vw - 540px) / 2 + 15px));
+}
+
+.petal {
+  position: absolute;
+  top: -25px;
+  width: 12px;
+  height: 8px;
+  border-radius: 80% 15% 70% 40%;
+  background: linear-gradient(135deg, #f5c5cc, #c65c80);
+  animation: falling-petal 10s linear infinite;
+}
+
+@keyframes falling-petal {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) rotate(0deg);
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(55px, 110vh) rotate(360deg);
+  }
+}
+
+.bob {
+  animation: bob 2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% { transform: translateY(6px); }
+}
+
+.fade-in {
+  animation: fade-in 0.8s ease both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.waiting:not(.visible) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .blessing-page, .blessing-ganesh, .hero-reveal, .name-reveal { animation-delay: 0s !important; }
+  .petal { display: none; }
+  .reveal.waiting:not(.visible) { opacity: 1; transform: none; }
+}
+
+
+
+/* =========================================
+   PREMIUM WEDDING FRAME
+========================================= */
+
+.wedding-frame {
+  clip-path: polygon(
+    evenodd,
+
+    0% 0%,
+    100% 0%,
+    100% 100%,
+    0% 100%,
+    0% 0%,
+
+    9% 19%,
+    19% 15%,
+    28% 6%,
+    72% 6%,
+    81% 15%,
+    91% 19%,
+
+    91% 81%,
+    81% 85%,
+    72% 94%,
+    28% 94%,
+    19% 85%,
+    9% 81%,
+    9% 19%,
+
+    0% 0%
+  );
+}
+
+/* Keep the language control visible on the book and every invitation page. */
+.language-selector {
+  right: max(12px, calc((100vw - 540px) / 2 + 12px));
+}
+
+/* Devanagari needs a suitable font and more room for vowel marks. */
+html:is([lang="hi"], [lang="mr"]) {
+  --font-sans: 'Noto Sans Devanagari', 'Mangal', sans-serif;
+  --font-heading: 'Noto Serif Devanagari', 'Noto Sans Devanagari', 'Mangal', serif;
+}
+
+html:is([lang="hi"], [lang="mr"]) :is(.eyebrow, .outline-button, .primary-button, #home span, #home p, .cover-front span, footer p) {
+  letter-spacing: normal;
+}
+
+html:is([lang="hi"], [lang="mr"]) :is(.name-reveal, .font-heading) {
+  line-height: 1.25;
+}
+
+html:is([lang="hi"], [lang="mr"]) .cover-front {
+  gap: 0.4rem;
+}
+
+html:is([lang="hi"], [lang="mr"]) .scroll-paper strong {
+  font-size: 4.5rem;
+  line-height: 1.05;
+}
+
+html:is([lang="hi"], [lang="mr"]) .scroll-paper .font-heading {
+  line-height: 1.1;
+}
+
+.language-selector select {
+  font-family: 'Montserrat', 'Noto Sans Devanagari', 'Mangal', sans-serif;
+}
+
+
+.language-select:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.language-select:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
+/* =========================================
+   REALISTIC DATE SCROLL
+========================================= */
+
+.date-scroll-wrap {
+  position: relative;
+}
+
+.scroll-rod {
+  position: relative;
+  z-index: 3;
+  height: 18px;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, #f8d59a 0%, #d79a45 38%, #a96b26 68%, #f2c77b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.55),
+    inset 0 -2px 4px rgba(108, 58, 13, 0.28),
+    0 6px 14px rgba(114, 66, 22, 0.18);
+}
+
+.bottom-rod {
+  margin-top: -2px;
+}
+
+.rod-cap {
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background:
+    radial-gradient(circle at 35% 35%, #ffd796 0%, #d99a49 50%, #9f6323 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.55),
+    0 2px 8px rgba(110, 63, 19, 0.22);
+}
+
+.rod-cap.left {
+  left: -6px;
+}
+
+.rod-cap.right {
+  right: -6px;
+}
+
+.scroll-sheet {
+  overflow: hidden;
+  margin: 0 10px;
+  height: 0;
+  background:
+    linear-gradient(180deg, #fffaf4 0%, #f9efe3 45%, #f4e7d7 100%);
+  border-left: 2px solid #d4b281;
+  border-right: 2px solid #d4b281;
+  box-shadow:
+    inset 0 0 18px rgba(196, 151, 100, 0.08),
+    0 12px 25px rgba(142, 98, 59, 0.12);
+  transition: height 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.scroll-sheet.dragging {
+  transition: none;
+}
+
+.scroll-sheet-inner {
+  position: relative;
+  min-height: 430px;
+  margin: 0 auto;
+  padding: 28px 18px 34px;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.4), transparent 40%),
+    linear-gradient(180deg, #fdf7ef 0%, #f7ebde 100%);
+}
+
+.scroll-sheet-inner::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 2px solid rgba(214, 183, 137, 0.7);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.scroll-sheet-inner::after {
+  content: '';
+  position: absolute;
+  inset: 24px;
+  border: 1px solid rgba(214, 183, 137, 0.45);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  color: #d9bf9a;
+  font-size: 28px;
+  line-height: 1;
+  opacity: 0.95;
+}
+
+.corner.top-left {
+  top: 26px;
+  left: 26px;
+}
+
+.corner.top-right {
+  top: 26px;
+  right: 26px;
+  transform: scaleX(-1);
+}
+
+.corner.bottom-left {
+  bottom: 26px;
+  left: 26px;
+  transform: scaleY(-1);
+}
+
+.corner.bottom-right {
+  bottom: 26px;
+  right: 26px;
+  transform: scale(-1);
+}
+
+.date-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 360px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.date-card-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.date-weekday {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.date-day {
+  margin-top: 18px;
+}
+
+.date-month {
+  margin-top: 8px;
+}
+
+.date-venue {
+  margin-top: 4px;
+}
+
+.scroll-tassel-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  padding: 0 20px 10px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.tassel-string {
+  width: 2px;
+  height: 34px;
+  background: linear-gradient(180deg, #d5a452 0%, #a66c2c 100%);
+}
+
+.tassel-bead {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 35% 35%, #ffd99f 0%, #d89c4b 50%, #9d6426 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.55),
+    0 2px 6px rgba(110, 63, 19, 0.2);
+}
+
+.tassel-fringe {
+  width: 26px;
+  height: 34px;
+  margin-top: 2px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #8f1538 0 2px,
+      #c38b46 2px 4px,
+      #8f1538 4px 5px
+    );
+  clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+  transform-origin: top center;
+  animation: tasselSwing 1.8s ease-in-out infinite;
+}
+
+.scroll-tassel-button.opened .tassel-fringe {
+  animation: none;
+}
+
+@keyframes tasselSwing {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-sheet,
+  .date-card-content {
+    transition: none !important;
+  }
+
+  .tassel-fringe {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   COMPACT SANDESH DATE SCROLL
+========================================= */
+
+.date-scroll-wrap {
+  max-width: 300px;
+}
+
+/* Golden Rod */
+
+.scroll-rod {
+  height: 12px;
+}
+
+/* Golden Rod End Caps */
+
+.rod-cap {
+  width: 19px;
+  height: 19px;
+}
+
+.rod-cap.left {
+  left: -4px;
+}
+
+.rod-cap.right {
+  right: -4px;
+}
+
+/* Wedding Paper */
+
+.scroll-sheet {
+  margin: 0 8px;
+}
+
+.scroll-sheet-inner {
+  min-height: 280px;
+  padding: 18px 14px;
+}
+
+/* Decorative Borders */
+
+.scroll-sheet-inner::before {
+  inset: 8px;
+  border-width: 1px;
+  border-radius: 6px;
+}
+
+.scroll-sheet-inner::after {
+  inset: 13px;
+  border-radius: 4px;
+}
+
+/* Floral Corners */
+
+.scroll-sheet-inner .corner {
+  font-size: 19px;
+}
+
+.scroll-sheet-inner .corner.top-left {
+  top: 15px;
+  left: 15px;
+}
+
+.scroll-sheet-inner .corner.top-right {
+  top: 15px;
+  right: 15px;
+}
+
+.scroll-sheet-inner .corner.bottom-left {
+  bottom: 15px;
+  left: 15px;
+}
+
+.scroll-sheet-inner .corner.bottom-right {
+  bottom: 15px;
+  right: 15px;
+}
+
+/* Date Information */
+
+.date-card-content {
+  min-height: 244px;
+}
+
+.date-weekday {
+  font-size: 11px;
+}
+
+.date-day {
+  margin-top: 10px;
+}
+
+.date-month {
+  margin-top: 3px;
+}
+
+.date-venue {
+  margin-top: 0;
+}
+
+/* Smaller Tassel */
+
+.tassel-string {
+  height: 24px;
+  width: 2px;
+}
+
+.tassel-bead {
+  width: 11px;
+  height: 11px;
+}
+
+.tassel-fringe {
+  width: 20px;
+  height: 26px;
+}
+
+
+/* =========================================
+   WEDDING FLOWER PETAL CELEBRATION
+========================================= */
+
+.flower-burst {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* Left Side Flower Burst */
+
+.flower-burst-left {
+  position: absolute;
+  left: -10px;
+  bottom: 80px;
+}
+
+/* Right Side Flower Burst */
+
+.flower-burst-right {
+  position: absolute;
+  right: -10px;
+  bottom: 80px;
+}
+
+/* Individual Rose Petal */
+
+.burst-petal {
+  position: absolute;
+
+  width: var(--size);
+  height: calc(var(--size) * 0.8);
+
+  border-radius: 80% 15% 70% 40%;
+
+  background: linear-gradient(
+    135deg,
+    #ffe2e8 0%,
+    #eda0b4 45%,
+    #bd3e66 100%
+  );
+
+  box-shadow:
+    inset 1px 1px 3px #ffffff70,
+    0 2px 4px #82183e20;
+
+  opacity: 0;
+
+  animation: flowerBurst 2.8s ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+/* Different Flower Petal Colors */
+
+.burst-petal:nth-child(3n) {
+  background: linear-gradient(
+    135deg,
+    #fff1f3,
+    #e7a2b0,
+    #c65378
+  );
+}
+
+.burst-petal:nth-child(4n) {
+  background: linear-gradient(
+    135deg,
+    #f9c6d2,
+    #d9698a,
+    #a72450
+  );
+}
+
+/* Flower Burst Animation */
+
+@keyframes flowerBurst {
+  0% {
+    opacity: 0;
+    transform:
+      translate(0, 0)
+      rotate(0deg)
+      scale(0.3);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  40% {
+    opacity: 1;
+    transform:
+      translate(var(--x), var(--y))
+      rotate(var(--rotate))
+      scale(1);
+  }
+
+  75% {
+    opacity: 0.8;
+    transform:
+      translate(
+        calc(var(--x) * 1.2),
+        calc(var(--y) * 0.3)
+      )
+      rotate(calc(var(--rotate) + 180deg))
+      scale(0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(var(--x) * 1.4),
+        100px
+      )
+      rotate(calc(var(--rotate) + 360deg))
+      scale(0.5);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-burst {
+    display: none;
+  }
+}
+
+
+/* =========================================
+   3D WEDDING COVERFLOW CAROUSEL
+========================================= */
+
+.coverflow-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+
+  width: 100%;
+  padding: 24px 0 30px;
+
+  overflow: hidden;
+  perspective: 1200px;
+
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.coverflow-stage:active {
+  cursor: grabbing;
+}
+
+/* Common Card Styling */
+
+.coverflow-slide {
+  grid-area: 1 / 1;
+
+  width: min(64%, 280px);
+  min-width: 0;
+
+  transform-origin: center;
+
+  transition:
+    transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.5s ease,
+    filter 0.5s ease;
+
+  will-change: transform, opacity;
+}
+
+/* Active Center Card */
+
+.coverflow-center {
+  z-index: 10;
+
+  opacity: 1;
+
+  transform:
+    translateX(0)
+    rotateY(0deg)
+    scale(1);
+
+  filter: brightness(1);
+}
+
+/* Left Side Card */
+
+.coverflow-left {
+  z-index: 5;
+
+  opacity: 0.5;
+
+  transform:
+    translateX(-73%)
+    rotateY(18deg)
+    scale(0.83);
+
+  filter: brightness(0.98);
+
+  pointer-events: none;
+}
+
+/* Right Side Card */
+
+.coverflow-right {
+  z-index: 5;
+
+  opacity: 0.5;
+
+  transform:
+    translateX(73%)
+    rotateY(-18deg)
+    scale(0.83);
+
+  filter: brightness(0.98);
+
+  pointer-events: none;
+}
+
+/* Remaining Cards */
+
+.coverflow-hidden {
+  z-index: 0;
+
+  opacity: 0;
+
+  transform:
+    translateX(0)
+    scale(0.65);
+
+  pointer-events: none;
+}
+
+/* Prevent Images From Dragging */
+
+.coverflow-slide img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 360px) {
+  .coverflow-slide {
+    width: 70%;
+  }
+
+  .coverflow-left {
+    transform:
+      translateX(-70%)
+      rotateY(15deg)
+      scale(0.8);
+  }
+
+  .coverflow-right {
+    transform:
+      translateX(70%)
+      rotateY(-15deg)
+      scale(0.8);
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .coverflow-slide {
+    transition: none;
+  }
+}

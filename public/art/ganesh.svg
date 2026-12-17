@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#b88a50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Lord Ganesha</title>
+  <!-- Crown, elephant ears, eyes, trunk and tusks -->
+  <path d="M48 31Q48 21 60 10Q72 21 72 31M45 34Q60 26 75 34M43 39Q60 32 77 39"/>
+  <path d="M44 43C22 26 9 46 18 65C22 76 34 79 42 70M76 43C98 26 111 46 102 65C98 76 86 79 78 70"/>
+  <path d="M44 42C40 49 39 59 44 67C48 74 53 77 53 87C53 103 65 112 79 103C90 96 84 84 75 88C70 90 73 96 77 94"/>
+  <path d="M76 42C81 51 81 61 76 68C71 74 66 77 65 85C64 94 70 100 77 97"/>
+  <path d="M43 65Q35 82 45 88Q43 77 51 75M77 66Q85 79 76 84Q78 77 70 75"/>
+  <path d="M46 54Q51 50 56 54M64 54Q69 50 74 54M56 44L60 48L64 44M60 39V44"/>
+  <path d="M24 49Q28 39 38 48M96 49Q92 39 82 48M39 103Q23 99 27 86M81 103Q97 99 93 86" opacity=".7"/>
+  <circle cx="60" cy="5" r="1.8" fill="#b88a50" stroke="none"/>
+</svg>
