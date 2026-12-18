@@ -49,7 +49,7 @@ npm run preview
 
 For Netlify use build command `npm run build`, publish directory `dist`. No server or database needed. The project folder is intentionally shipped without `node_modules`.
 
-## Verification
+## Verification  
 
 All JavaScript/JSX files passed syntax parsing. Tailwind CSS 4 compilation was checked separately. A complete Vite build and interactive browser testing require installing the npm dependencies; the package registry was unreachable in the creation environment.
 
